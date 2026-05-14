@@ -168,7 +168,7 @@ server {
     index index.html;
 
     location = /api {
-        proxy_pass http://BACKEND_PRIVATE_IP:5000/api;
+        proxy_pass http:internal-internalalb-806008266.us-east-1.elb.amazonaws.com;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -177,7 +177,7 @@ server {
     }
 
     location /api/ {
-        proxy_pass http://BACKEND_PRIVATE_IP:5000/api/;
+        proxy_pass http://internal-internalalb-806008266.us-east-1.elb.amazonaws.com;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
