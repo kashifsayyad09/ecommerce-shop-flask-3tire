@@ -117,8 +117,59 @@ You should see:
 ```json
 {"message":"API is running successfully"}
 ```
+cd /root/ecommerce-shop-flask-3tire/backend
+pip install gunicorn
 
+gunicorn --version
 
+cd /root/ecommerce-shop-flask-3tire/backend
+gunicorn --workers 3 --bind 0.0.0.0:5000 app:app
+
+curl http://localhost:5000/api/  # or any valid route
+
+vi /etc/systemd/system/flaskapp.service
+-----------------------------------------------------------
+[Unit]
+Description=Gunicorn instance for Flask E-Commerce Backend
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/root/ecommerce-shop-flask-3tire/backend
+EnvironmentFile=/root/ecommerce-shop-flask-3tire/backend/.env
+ExecStart=/usr/local/bin/gunicorn \
+    --workers 3 \
+    --bind 0.0.0.0:5000 \
+    --timeout 120 \
+    --access-logfile /var/log/flaskapp/access.log \
+    --error-logfile /var/log/flaskapp/error.log \
+    app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+============================================================================
+Step 5 — Create the log directory
+
+mkdir -p /var/log/flaskapp
+
+Step 6 — Enable and start the service
+# Reload systemd to pick up the new unit file
+systemctl daemon-reload
+
+# Enable the service to start on every reboot
+systemctl enable flaskapp
+
+# Start it now
+systemctl start flaskapp
+
+# Check the status
+systemctl status flaskapp
+
+================================================================
 ## 5. Connect To Frontend EC2
 
 
