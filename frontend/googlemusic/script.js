@@ -1,1 +1,1 @@
-# updated by  multicloud devops veera sir nareshit , just keep this file .
+# updated by  Smart Store , just keep this file .

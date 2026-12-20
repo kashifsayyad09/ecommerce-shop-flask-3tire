@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
     
-  <meta name="author" content="Veera Sir">
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
@@ -29,9 +28,9 @@
     <style>
         /* [Intact: Styles Unchanged] */
         :root {
-            --primary: #4361ee;
+            --primary: #dcff02;
             --secondary: #3f37c9;
-            --accent: #4895ef;
+            --accent: #dcff02;
             --success: #06d6a0;
             --danger: #ef476f;
             --warning: #ffd166;
@@ -39,7 +38,7 @@
             --light: #edf2f4;
             --gray: #8d99ae;
             --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
-            --gradient-light: linear-gradient(135deg, #5c7aff, #4361ee);
+            --gradient-light: linear-gradient(135deg, #5c7aff, #dcff02);
         }
         * {
             margin: 0;
@@ -662,7 +661,7 @@
     gap: 8px;
     padding: 10px 16px;
     border-radius: 999px;
-    background: #2874f0;
+    background: #dcff02;
     color: #fff !important;
     font-family: Arial, sans-serif;
     font-size: 14px;
@@ -677,6 +676,7 @@
     .store-home-button { left: 12px; top: 12px; padding: 9px 13px; }
   }
 </style>
+<link rel="stylesheet" href="/theme-108.css">
 </head>
 <body>
   <a class="store-home-button" href="/" aria-label="Back to all services">Home</a>
@@ -688,7 +688,6 @@
     <!-- Header -->
     <header>
         
-  <meta name="author" content="Veera Sir">
 <nav>
             <div class="logo">
                 <i class="fab fa-google-pay"></i>
@@ -704,7 +703,7 @@
                 <script>
                     function poperror(e) {
                         e.preventDefault();
-                        showToast("Veera Sir did not allow, please contact Veera Sir", "error");
+                        showToast("Access is restricted. Please contact the administrator", "error");
                     }
                 </script>
             </ul>
@@ -714,7 +713,7 @@
                     if(errorOffer) {
                         errorOffer.addEventListener('click', function(e){
                             e.preventDefault();
-                            showToast("Veera Sir did not allow, please contact Veera Sir", "error");
+                            showToast("Access is restricted. Please contact the administrator", "error");
                         });
                     }
                     function showToast(message, type) {
@@ -1009,7 +1008,7 @@
                         "Total Amount: " + total + "\n" +
                         "Transaction ID: GPAY-" + date.getTime() + "\n" +
                         "----------------------------------------\n" +
-                        "Thank you for using Google Pay! by Veera Sir";
+                        "Thank you for using Google Pay! by the administrator";
                     // Download as text file
                     var blob = new Blob([receiptTxt], {type: "text/plain"});
                     var link = document.createElement("a");
@@ -1092,9 +1091,9 @@
                         link.addEventListener('click', function(e) {
                             e.preventDefault();
                             if (typeof showToast === 'function') {
-                                showToast("admin did not allow, please contact Veera Sir", "error");
+                                showToast("admin did not allow, Please contact the administrator", "error");
                             } else {
-                                alert("admin did not allow, please contact Veera Sir");
+                                alert("admin did not allow, Please contact the administrator");
                             }
                         });
                     });
@@ -1109,7 +1108,7 @@
             </div>
         </div>
         <div class="copyright">
-            © 2025 Google Pay. All rights reserved by Veera Sir .
+            © 2025 Google Pay. All rights reserved.
         </div>
     </footer>
     <!-- Toast Notification -->

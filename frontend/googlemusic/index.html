@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
     
-  <meta name="author" content="Veera Sir">
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
@@ -24,7 +23,7 @@
 
     /* CSS Variables for easy theme switching */
 :root {
-    --primary-color: #3498db; 
+    --primary-color: #dcff02; 
     --accent-color: #e74c3c; 
     --bg-dark: #12121e; /* Darker background */
     --bg-light: #1e222d;
@@ -634,7 +633,7 @@ body {
     color:#ecf0f1!important;
 }
 #block-modal button {
-    background:#3498db!important;
+    background:#dcff02!important;
 }
 </style>
 
@@ -649,7 +648,7 @@ body {
     gap: 8px;
     padding: 10px 16px;
     border-radius: 999px;
-    background: #2874f0;
+    background: #dcff02;
     color: #fff !important;
     font-family: Arial, sans-serif;
     font-size: 14px;
@@ -664,6 +663,7 @@ body {
     .store-home-button { left: 12px; top: 12px; padding: 9px 13px; }
   }
 </style>
+<link rel="stylesheet" href="/theme-108.css">
 </head>
 <body>
   <a class="store-home-button" href="/" aria-label="Back to all services">Home</a>
@@ -792,9 +792,9 @@ body {
             <div style="font-size:1.25rem;font-weight:bold;margin-bottom:14px;">
                 Warning!<br>
                 Admin did not allow.<br>
-                Please contact admin: Veera Sir
+                Please contact the administrator
             </div>
-            <button onclick="document.getElementById('block-modal').style.display='none'" style="padding:8px 16px;border:none;background:#3498db;color:#fff;border-radius:4px;font-size:1rem;cursor:pointer;">
+            <button onclick="document.getElementById('block-modal').style.display='none'" style="padding:8px 16px;border:none;background:#dcff02;color:#fff;border-radius:4px;font-size:1rem;cursor:pointer;">
                 Close
             </button>
         </div>
@@ -888,7 +888,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set up transition end to revert colors if player stops
         playerContainer.addEventListener('transitionend', function revertColors() {
             if (!isPlaying) {
-                document.documentElement.style.setProperty('--primary-color', '#3498db');
+                document.documentElement.style.setProperty('--primary-color', '#dcff02');
                 document.documentElement.style.setProperty('--accent-color', '#e74c3c');
             }
             playerContainer.removeEventListener('transitionend', revertColors);
@@ -995,7 +995,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Determine color based on volume level
     function getVolumeColor(val) {
-        if (val < 0.33) return "#3498db";
+        if (val < 0.33) return "#dcff02";
         if (val < 0.66) return "#f1c40f";
         return "#e74c3c";
     }

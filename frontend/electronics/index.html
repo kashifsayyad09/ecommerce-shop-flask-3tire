@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 
-  <meta name="author" content="Veera Sir">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Google Store — Electronics</title>
@@ -86,7 +85,7 @@ footer.site-footer {
     gap: 8px;
     padding: 10px 16px;
     border-radius: 999px;
-    background: #2874f0;
+    background: #dcff02;
     color: #fff !important;
     font-family: Arial, sans-serif;
     font-size: 14px;
@@ -101,6 +100,7 @@ footer.site-footer {
     .store-home-button { left: 12px; top: 12px; padding: 9px 13px; }
   }
 </style>
+<link rel="stylesheet" href="/theme-108.css">
 </head>
 <body data-category="electronics" data-theme="dark">
   <a class="store-home-button" href="/" aria-label="Back to all services">Home</a>
@@ -113,7 +113,6 @@ footer.site-footer {
 
 <header class="site-header" role="banner">
   
-  <meta name="author" content="Veera Sir">
 <div class="nav-inner container">
       <span class="brand-text">
         <img src="https://latestlogo.com/wp-content/uploads/2024/01/google-store-logo.png" alt="Google Store Logo" style="width:132px; height:66px; object-fit:contain; vertical-align:middle; margin-left:6px;">
@@ -247,7 +246,7 @@ footer.site-footer {
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
-      <div><strong>Google Store</strong><p class="muted">developed by Veera Sir</p></div>
+      <div><strong>Google Store</strong><p class="muted">Smart Store</p></div>
       <div class="muted">© <span id="year"></span></div>
     </div>
   </div>
@@ -289,9 +288,9 @@ footer.site-footer {
         <span id="totalPaymentAmount" style="font-weight:bold;font-size:1.25em;color:#4dd784;">₹0</span>
       </div>
       <div id="paymentUPI" style="display:none;">
-        <div style="margin-bottom:1em;">Pay to UPI ID: <strong>multicloud-veera-sir@kotak811</strong></div>
+        <div style="margin-bottom:1em;">Pay to UPI ID: <strong>your-upi-id@bank</strong></div>
         <img src="scan.jpg" alt="UPI QR" style="display:block;margin:0 auto 1em auto;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:8px;">
-        <input id="upiInput" type="text" value="multicloud-veera-sir@kotak811" readonly style="width:100%;padding:6px;margin-bottom:1em;text-align:center;" onclick="this.select()">
+        <input id="upiInput" type="text" value="your-upi-id@bank" readonly style="width:100%;padding:6px;margin-bottom:1em;text-align:center;" onclick="this.select()">
         <div style="font-size:0.95em;color:#aaa; text-align:center;">Scan QR with any UPI app or copy/paste UPI ID</div>
         <button class="btn small" style="margin-top:1em" onclick="copyUPIID()">Copy UPI ID</button>
       </div>
@@ -423,7 +422,7 @@ function getCustomerName() {
       return nameInput.value.trim();
     }
   }
-  return "Veera Sir";
+  return "the administrator";
 }
 function getCustomerMobile() {
   let activeTab = window._currentPaymentTab || 'UPI';
@@ -511,7 +510,7 @@ function copyUPIID() {
 }
 
 // --- Upload helper (talks to Flask/S3) ---
-// Send receipt copy for admin (Veera Sir) record purposes
+// Send receipt copy for admin (administrator) record purposes
 async function uploadReceiptToS3(receiptText, mobile) {
   try {
     const now = Date.now();
@@ -527,8 +526,8 @@ async function uploadReceiptToS3(receiptText, mobile) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Upload failed");
-    // Only show this info: receipt copy saved to admin Veera Sir
-    alert("A copy of your receipt has been saved by admin (Veera Sir).");
+    // Only show this info: receipt copy saved to the administrator
+    alert("A copy of your receipt has been saved by admin (administrator).");
     return data.s3_url;
   } catch (err) {
     alert("Error uploading receipt: " + err.message);
@@ -583,7 +582,7 @@ async function viewReceipt() {
   lines.push(`Total Paid: ${total}`);
   lines.push('Payment Successful!');
   lines.push('----------------------------');
-  lines.push('Developed by Veera Sir');
+  lines.push('Smart Store');
 
   const receiptText = lines.join('\n');
 
@@ -600,7 +599,7 @@ async function viewReceipt() {
       <div style="margin-bottom:12px">${itemsHTML}</div>
       <div style="font-size:1.2em;margin-bottom:20px;"><b>Total Paid:</b> <span style="color:#4dd784;">${total}</span></div>
       <div style="margin-bottom:18px;color:#5c5c5c;">Payment Successful via Card/NetBanking/UPI</div>
-      <div style="font-size:0.9em;color:#333;text-align:center;">Developed by Veera Sir</div>
+      <div style="font-size:0.9em;color:#333;text-align:center;">Smart Store</div>
     </div>
   `;
   const win = window.open("", "_blank", "width=480,height=600");
@@ -640,7 +639,7 @@ function downloadReceipt() {
     `Total Paid: ${total}`,
     'Payment Successful!',
     '----------------------------',
-    'Developed by Veera Sir'
+    'Smart Store'
   ];
   const receiptTxt = lines.join('\n');
   const blob = new Blob([receiptTxt],{type:'text/plain'});
@@ -752,7 +751,7 @@ async function autoSendReceiptToS3() {
     `Total Paid: ${total}`,
     'Payment Successful!',
     '----------------------------',
-    'Developed by Veera Sir'
+    'Smart Store'
   ];
   const receiptText = lines.join('\n');
 
